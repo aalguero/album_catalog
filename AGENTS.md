@@ -57,6 +57,7 @@ Do NOT spend time searching for binaries or paths; use these exact configuration
   - User: `dremon`
   - Application Directory: `/home/dremon/album_catalog`
   - Container runtime: Docker Compose (`network_mode: "host"`, `restart: unless-stopped`)
+  - **Deploy**: run `./deploy.sh` from the repo root on the dev machine (never on the server). The server directory is a copy of `backend/`, not a git clone. The script syncs it with rsync (excluding `.env`, which holds the server's own DB credentials), rebuilds the container and polls `/health`.
   - Server commands:
     ```bash
     ssh dremon@futileassistant "cd /home/dremon/album_catalog && docker-compose ps"
