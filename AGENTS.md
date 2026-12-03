@@ -66,6 +66,8 @@ Do NOT spend time searching for binaries or paths; use these exact configuration
   - Databases on `futileassistant`:
     - `vinyl_catalog`: Personal user catalog (`albums`, `tracks`).
     - `musicbrainz`: Local MusicBrainz dump for instant offline metadata queries.
+  - DB role: the backend logs in as the dedicated `album_catalog` role (read/write on `vinyl_catalog.albums`/`tracks`, read-only on the `musicbrainz` schema). Do NOT point it at the shared `musicbrainz` role — other tools on the server rotate that password. Role setup: `backend/sql/create_app_role.sql`. If the MusicBrainz dump is re-imported, re-run that script to restore SELECT grants on the new tables.
+  - `/health` opens a fresh login to both databases and returns 503 if either fails, so `docker-compose ps` shows `unhealthy` on credential/DB problems.
   - Android Base URL: `http://192.168.86.35:8000/` (LAN) or `http://100.108.86.16:8000/` (Tailscale).
 
 ---

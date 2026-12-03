@@ -16,6 +16,7 @@ async def run_tests():
             resp = await client.get("/api/health")
             print(f"[1] Health Check: Status {resp.status_code}, Body: {resp.json()}")
             assert resp.status_code == 200
+            assert resp.json() == {"status": "ok", "databases": {"catalog": "ok", "musicbrainz": "ok"}}
 
             # 2. Test Barcode Scan (Local MusicBrainz)
             test_barcode = "039841569018"  # Igorrr - Spirituality and Distortion (12" Vinyl)
